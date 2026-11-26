@@ -95,15 +95,23 @@ export default function ParentRegisterPage() {
         throw new Error(data.error || "Registration failed. Please try again.");
       }
 
-      setSuccessMsg(
-        language === "gu"
-          ? "એકાઉન્ટ સફળતાપૂર્વક બની ગયું! વાલી ડેશબોર્ડ શરૂ થઈ રહ્યું છે..."
-          : "Account created successfully! Launching your parent dashboard..."
-      );
+      if (data.linkingWarning) {
+        setSuccessMsg(
+          language === "gu"
+            ? `એકાઉન્ટ બની ગયું! પરંતુ બાળક જોડાણ કોડ ચકાસી શકાયો નથી: ${data.linkingWarning}`
+            : `Account created! Note: ${data.linkingWarning}`
+        );
+      } else {
+        setSuccessMsg(
+          language === "gu"
+            ? "એકાઉન્ટ સફળતાપૂર્વક બની ગયું! વાલી ડેશબોર્ડ શરૂ થઈ રહ્યું છે..."
+            : "Account created successfully! Launching your parent dashboard..."
+        );
+      }
 
       setTimeout(() => {
         router.push("/parent/dashboard");
-      }, 700);
+      }, data.linkingWarning ? 1800 : 700);
     } catch (err: any) {
       setError(err.message || "Failed to create account. Please try again.");
     } finally {
@@ -290,8 +298,8 @@ export default function ParentRegisterPage() {
                 />
                 <p className="text-[10px] text-[#7A6862] leading-tight">
                   {language === "gu"
-                    ? "શાળાના શિક્ષક દ્વારા આપવામાં આવેલ ૬-અંકનો કોડ દાખલ કરીને બાળકને તરત જોડો. (તમે પછીથી પણ જોડી શકો છો)."
-                    : "Enter the verification code given by your child's teacher to link records instantly (can also be linked later)."}
+                    ? "શાળાના શિક્ષક દ્વારા આપવામાં આવેલ વેરિફિકેશન કોડ દાખલ કરીને બાળકને તરત જોડો. (તમે ડેશબોર્ડ પરથી પછી પણ જોડી શકો છો)."
+                    : "Enter the verification code given by your child's teacher to link records instantly (can also be linked later from the dashboard)."}
                 </p>
               </div>
 
